@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<title>My Portifolio</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <Style>
+  /* ============================================================
+   STEP 1 — CSS RESET & BASE STYLES
+   Remove default browser spacing and set a consistent base.
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* smooth scrolling when clicking nav links */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  line-height: 1.6;
+  background: #fff;
+}
+
+/* ============================================================
+   STEP 2 — NAVIGATION BAR
+   Fixed at top, stays visible as you scroll.
+   ============================================================ */
+.navbar {
+  position: fixed;           /* sticks to top of screen */
+  top: 0;
+  width: 100%;
+  background: #1a1a2e;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;             /* stays above all other content */
+  box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+
+.nav-brand {
+  color: #e94560;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #e94560;
+}
+
+.menu-btn {
+  display: none;  /* hidden on desktop, shown on mobile */
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ============================================================
+   STEP 3 — HERO SECTION
+   Full screen welcome section with name and buttons.
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 100px 80px 60px;
+  gap: 40px;
+}
+
+.hero-greeting {
+  color: #e94560;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.hero-name {
+  color: #fff;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  color: #a0aec0;
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.hero-desc {
+  color: #718096;
+  font-size: 16px;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Avatar circle showing initials */
+.avatar {
+  width: 220px;
+  height: 220px;
+  background: linear-gradient(135deg, #e94560, #0f3460);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 20px 60px rgba(233, 69, 96, 0.3);
+}
+
+/* ============================================================
+   STEP 4 — BUTTONS
+   Reusable button styles used throughout the page.
+   ============================================================ */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background: #e94560;
+  color: #fff;
+  border-color: #e94560;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: #e94560;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn-outline:hover {
+  background: #fff;
+  color: #1a1a2e;
+}
+
+.btn-small {
+  padding: 7px 16px;
+  font-size: 13px;
+}
+
+/* ============================================================
+   STEP 5 — SECTION SHARED STYLES
+   All sections share this padding and title style.
+   ============================================================ */
+.section {
+  padding: 80px 80px;
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #1a1a2e;
+  position: relative;
+}
+
+/* Red underline decoration under section titles */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #e94560;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   STEP 6 — ABOUT SECTION
+   ============================================================ */
+.about {
+  background: #f8f9fa;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-text p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.about-stats {
+  display: flex;
+  gap: 30px;
+  margin-top: 28px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 32px;
+  font-weight: 700;
+  color: #e94560;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.about-details h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1a1a2e;
+}
+
+.details-list {
+  list-style: none;
+}
+
+.details-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 15px;
+  color: #555;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-right: 8px;
+}
+
+/* ============================================================
+   STEP 7 — SKILLS SECTION
+   Progress bars animated by JavaScript.
+   ============================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.skill-category h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 24px;
+}
+
+.skill-item {
+  margin-bottom: 20px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 7px;
+}
+
+/* The grey background bar */
+.skill-bar {
+  background: #e5e7eb;
+  border-radius: 10px;
+  height: 10px;
+  overflow: hidden;
+}
+
+/* The coloured fill — width is set by JavaScript */
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e94560, #0f3460);
+  border-radius: 10px;
+  width: 0%;              /* starts at 0, animated by JS */
+  transition: width 1.5s ease;
+}
+
+/* ============================================================
+   STEP 8 — PROJECTS SECTION
+   ============================================================ */
+.projects {
+  background: #f8f9fa;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);   /* card lifts on hover */
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+.project-icon {
+  font-size: 40px;
+  margin-bottom: 14px;
+}
+
+.project-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.project-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.tag {
+  background: #f0f4ff;
+  color: #4f46e5;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+}
+
+/* ============================================================
+   STEP 9 — CONTACT SECTION
+   ============================================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 14px;
+}
+
+.contact-info p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: #555;
+}
+
+.contact-icon {
+  font-size: 20px;
+}
+
+/* Form styling */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #333;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #e94560;
+  box-shadow: 0 0 0 3px rgba(233,69,96,0.1);
+}
+
+/* ============================================================
+   STEP 10 — FOOTER
+   ============================================================ */
+.footer {
+  background: #1a1a2e;
+  color: #888;
+  text-align: center;
+  padding: 30px 40px;
+}
+
+.footer p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: #888;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #e94560;
+}
+
+/* ============================================================
+   STEP 11 — RESPONSIVE DESIGN (mobile screens)
+   CSS media queries adjust layout for smaller screens.
+   ============================================================ */
+@media (max-width: 768px) {
+  .navbar { padding: 14px 20px; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: #1a1a2e; padding: 20px; gap: 16px; }
+  .nav-links.open { display: flex; }
+  .menu-btn { display: block; }
+
+  .hero { flex-direction: column; text-align: center; padding: 100px 24px 60px; }
+  .hero-name { font-size: 36px; }
+  .hero-btns { justify-content: center; }
+  .avatar { width: 150px; height: 150px; font-size: 40px; }
+
+  .section { padding: 60px 24px; }
+  .about-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+  .about-stats { justify-content: center; }
+}/* ============================================================
+   STEP 1 — CSS RESET & BASE STYLES
+   Remove default browser spacing and set a consistent base.
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* smooth scrolling when clicking nav links */
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  line-height: 1.6;
+  background: #fff;
+}
+
+/* ============================================================
+   STEP 2 — NAVIGATION BAR
+   Fixed at top, stays visible as you scroll.
+   ============================================================ */
+.navbar {
+  position: fixed;           /* sticks to top of screen */
+  top: 0;
+  width: 100%;
+  background: #1a1a2e;
+  padding: 16px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;             /* stays above all other content */
+  box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+
+.nav-brand {
+  color: #e94560;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #e94560;
+}
+
+.menu-btn {
+  display: none;  /* hidden on desktop, shown on mobile */
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ============================================================
+   STEP 3 — HERO SECTION
+   Full screen welcome section with name and buttons.
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 100px 80px 60px;
+  gap: 40px;
+}
+
+.hero-greeting {
+  color: #e94560;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.hero-name {
+  color: #fff;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.hero-title {
+  color: #a0aec0;
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.hero-desc {
+  color: #718096;
+  font-size: 16px;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Avatar circle showing initials */
+.avatar {
+  width: 220px;
+  height: 220px;
+  background: linear-gradient(135deg, #e94560, #0f3460);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 20px 60px rgba(233, 69, 96, 0.3);
+}
+
+/* ============================================================
+   STEP 4 — BUTTONS
+   Reusable button styles used throughout the page.
+   ============================================================ */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background: #e94560;
+  color: #fff;
+  border-color: #e94560;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: #e94560;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn-outline:hover {
+  background: #fff;
+  color: #1a1a2e;
+}
+
+.btn-small {
+  padding: 7px 16px;
+  font-size: 13px;
+}
+
+/* ============================================================
+   STEP 5 — SECTION SHARED STYLES
+   All sections share this padding and title style.
+   ============================================================ */
+.section {
+  padding: 80px 80px;
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #1a1a2e;
+  position: relative;
+}
+
+/* Red underline decoration under section titles */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: #e94560;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   STEP 6 — ABOUT SECTION
+   ============================================================ */
+.about {
+  background: #f8f9fa;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-text p {
+  color: #555;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.about-stats {
+  display: flex;
+  gap: 30px;
+  margin-top: 28px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 32px;
+  font-weight: 700;
+  color: #e94560;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.about-details h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1a1a2e;
+}
+
+.details-list {
+  list-style: none;
+}
+
+.details-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 15px;
+  color: #555;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-right: 8px;
+}
+
+/* ============================================================
+   STEP 7 — SKILLS SECTION
+   Progress bars animated by JavaScript.
+   ============================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.skill-category h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 24px;
+}
+
+.skill-item {
+  margin-bottom: 20px;
+}
+
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 7px;
+}
+
+/* The grey background bar */
+.skill-bar {
+  background: #e5e7eb;
+  border-radius: 10px;
+  height: 10px;
+  overflow: hidden;
+}
+
+/* The coloured fill — width is set by JavaScript */
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e94560, #0f3460);
+  border-radius: 10px;
+  width: 0%;              /* starts at 0, animated by JS */
+  transition: width 1.5s ease;
+}
+
+/* ============================================================
+   STEP 8 — PROJECTS SECTION
+   ============================================================ */
+.projects {
+  background: #f8f9fa;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);   /* card lifts on hover */
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+.project-icon {
+  font-size: 40px;
+  margin-bottom: 14px;
+}
+
+.project-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.project-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.tag {
+  background: #f0f4ff;
+  color: #4f46e5;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+}
+
+/* ============================================================
+   STEP 9 — CONTACT SECTION
+   ============================================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 14px;
+}
+
+.contact-info p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: #555;
+}
+
+.contact-icon {
+  font-size: 20px;
+}
+
+/* Form styling */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #333;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #e94560;
+  box-shadow: 0 0 0 3px rgba(233,69,96,0.1);
+}
+
+/* ============================================================
+   STEP 10 — FOOTER
+   ============================================================ */
+.footer {
+  background: #1a1a2e;
+  color: #888;
+  text-align: center;
+  padding: 30px 40px;
+}
+
+.footer p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: #888;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #e94560;
+}
+
+/* ============================================================
+   STEP 11 — RESPONSIVE DESIGN (mobile screens)
+   CSS media queries adjust layout for smaller screens.
+   ============================================================ */
+@media (max-width: 768px) {
+  .navbar { padding: 14px 20px; }
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 60px; left: 0; width: 100%; background: #1a1a2e; padding: 20px; gap: 16px; }
+  .nav-links.open { display: flex; }
+  .menu-btn { display: block; }
+
+  .hero { flex-direction: column; text-align: center; padding: 100px 24px 60px; }
+  .hero-name { font-size: 36px; }
+  .hero-btns { justify-content: center; }
+  .avatar { width: 150px; height: 150px; font-size: 40px; }
+
+  .section { padding: 60px 24px; }
+  .about-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+  .about-stats { justify-content: center; }
+}
+  </style>
+  <link rel="stylesheet" href="style_2.css">
+</head>
+<body>
+ 
+<!-- STEP 2: NAVIGATION BAR -->
+<nav class="navbar">
+  <div class="nav-brand">My Portfolio</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="menu-btn" onclick="toggleMenu()">&#9776;</button>
+</nav>
+ 
+<!-- STEP 3: HERO SECTION -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <p class="hero-greeting">Hello, I am</p>
+    <h1 class="hero-name">Ryan Kiritu</h1>
+    <h2 class="hero-title">Student</h2>
+    <p class="hero-desc">I build beautiful, responsive websites and web applications with clean, efficient code.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact"  class="btn btn-outline">Contact Me</a>
+    </div>
+
+</section>
+ 
+<!-- STEP 4: ABOUT SECTION -->
+<section id="about" class="section about">
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>My main goal is to expound on web skills.I love turning ideas into working apps </p>
+      <p style="margin-top:12px">When I am not coding I enjoy photography, reading, and exploring new technologies.</p>
+
+    <div class="about-details">
+      <h3>Personal Details</h3>
+      <ul class="details-list">
+        <li><span class="detail-label">Name:</span>Ryan Kiritu </li>
+        <li><span class="detail-label">Email:</span> kirituray@gmail.com</li>
+        <li><span class="detail-label">Location:</span> Kiambu, Kenya</li>
+        <li><span class="detail-label">Patiral Availablity:</span> Yes — Open to work</li>
+      </ul>
+
+</section>
+ 
+<!-- STEP 5: SKILLS SECTION -->
+<section id="skills" class="section skills">
+  <h2 class="section-title">My Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <h3>Frontend</h3>
+      <div class="skill-item">
+        <div class="skill-info"><span>HTML</span><span>95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-info"><span>CSS</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-info"><span>JavaScript</span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Tools &amp; Others</h3>
+      <div class="skill-item">
+        <div class="skill-info"><span>Git &amp; GitHub</span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="8"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-info"><span>Figma</span><span>75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-info"><span>Responsive Design</span><span>90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- STEP 6: PROJECTS SECTION -->
+<section id="projects" class="section projects">
+  <h2 class="section-title">My Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon">&#128722;</div>
+      <h3>E-Commerce Website</h3>
+      <p>A fully responsive online shop with product listings, cart and checkout functionality.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="btn btn-small">Live Demo</a>
+        <a href="#" class="btn btn-small btn-outline">GitHub</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">&#128241;</div>
+      <h3>Weather App</h3>
+      <p>A weather application that fetches real-time data from an API and displays forecasts beautifully.</p>
+      <div class="project-tags">
+        <span class="tag">JavaScript</span><span class="tag">API</span><span class="tag">CSS</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="btn btn-small">Live Demo</a>
+        <a href="#" class="btn btn-small btn-outline">GitHub</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">&#128221;</div>
+      <h3>Task Manager</h3>
+      <p>A productivity app to create, edit and track daily tasks with a clean minimal interface.</p>
+      <div class="project-tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="btn btn-small">Live Demo</a>
+        <a href="#" class="btn btn-small btn-outline">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- STEP 7: CONTACT SECTION -->
+<section id="contact" class="section contact">
+  <h2 class="section-title">Contact Me</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Get In Touch</h3>
+      <p>Have a project in mind? Feel free to send me a message — I would love to hear from you!</p>
+      <div class="contact-items">
+        <div class="contact-item"><span class="contact-icon">&#128231;</span><span>@kirituray@email.com</span></div>
+        <div class="contact-item"><span class="contact-icon">&#128205;</span><span>Kiambu, Kenya</span></div>
+        <div class="contact-item"><span class="contact-icon">&#128188;</span><span>Freelancing</span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label for="cname">Your Name</label>
+        <input type="text" id="cname" placeholder="ryan Kiritu">
+      </div>
+      <div class="form-group">
+        <label for="cemail">Your Email</label>
+        <input type="email" id="cemail" placeholder="kiriturayemail.com">
+      </div>
+      <div class="form-group">
+        <label for="cmessage">Message</label>
+        <textarea id="cmessage" rows="5" placeholder="Write your message here..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="sendMessage()" style="width:100%">Send Message</button>
+      <p id="form-feedback" style="margin-top:10px;font-size:13px;color:green;text-align:center"></p>
+    </div>
+  </div>
+</section>
+ 
+<!-- STEP 8: FOOTER -->
+<footer class="footer">
+  <p>&copy; 2026 Ryan Kiritu. Built with HTML, CSS .</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+ 
